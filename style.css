@@ -1,0 +1,224 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #101827;
+    color: #E8EDF3;
+    font-family: Georgia, serif;
+    margin: 0;
+}
+
+/* HEADER */
+
+header {
+    background-image:
+        linear-gradient(
+            rgba(10, 20, 40, 0.35),
+            rgba(10, 20, 40, 0.55)
+        ),
+        url("https://images.unsplash.com/photo-1591984437647-1f43a1310137?auto=format&fit=crop&w=2000&q=80");
+
+    background-position: center;
+    background-size: cover;
+    color: white;
+    text-align: center;
+    padding: 120px 20px;
+}
+
+header h1 {
+    font-size: 60px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+header p {
+    color: #D1DCEB;
+    font-size: 16px;
+    margin-bottom: 35px;
+}
+
+/* SEARCH BAR */
+
+form {
+    position: relative;
+    width: 500px;
+    max-width: 100%;
+    margin: auto;
+}
+
+form input {
+    background-color: rgba(255, 255, 255, 0.92);
+    border: none;
+    border-radius: 30px;
+    padding: 16px 100px 16px 20px;
+    width: 100%;
+    font-size: 14px;
+}
+
+form button {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    bottom: 5px;
+    background-color: #526C8B;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    padding: 0 20px;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: #344B68;
+}
+
+/* RESULTS */
+
+.container {
+    margin: 30px auto;
+    max-width: 100%;
+    width: 500px;
+}
+
+#result {
+    min-height: 150px;
+}
+
+#result > p {
+    color: #A9BBD0;
+    text-align: center;
+    padding: 20px;
+}
+
+ul.songs {
+    list-style-type: none;
+    padding: 0;
+}
+
+ul.songs li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid #344B68;
+    padding: 18px 0;
+}
+
+.btn {
+    background-color: #344B68;
+    border: none;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+    padding: 10px 15px;
+}
+
+.btn:hover {
+    background-color: #526C8B;
+}
+
+/* LYRICS */
+
+.lyrics {
+    background-color: #1D2B40;
+    color: #E8EDF3;
+    padding: 25px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+/* PAGINATION */
+
+.centered {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    header {
+        padding: 90px 20px;
+    }
+
+    header h1 {
+        font-size: 42px;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+
+/* LIGHT AND DARK MODE BUTTON */
+
+#themeButton {
+    background-color: transparent;
+    border: 1px solid #A9BBD0;
+    border-radius: 25px;
+    color: white;
+    cursor: pointer;
+    padding: 10px 20px;
+    margin-bottom: 25px;
+}
+
+#themeButton:hover {
+    background-color: #344B68;
+}
+
+/* LIGHT MODE */
+
+body.light-mode {
+    background-color: #EAF0F6;
+    color: #26364A;
+}
+
+body.light-mode header {
+    background-image:
+        linear-gradient(
+            rgba(222, 233, 245, 0.48),
+            rgba(222, 233, 245, 0.62)
+        ),
+        url("https://images.unsplash.com/photo-1591984437647-1f43a1310137?auto=format&fit=crop&w=2000&q=80");
+
+    color: #26364A;
+}
+
+body.light-mode header p {
+    color: #43566E;
+}
+
+body.light-mode #themeButton {
+    color: #26364A;
+    border-color: #526C8B;
+}
+
+body.light-mode #themeButton:hover {
+    background-color: #D2DFEC;
+}
+
+body.light-mode .container {
+    color: #26364A;
+}
+
+body.light-mode #result > p {
+    color: #526C8B;
+}
+
+body.light-mode ul.songs li {
+    border-bottom: 1px solid #C4D1DF;
+}
+
+body.light-mode .btn {
+    background-color: #526C8B;
+}
+
+body.light-mode .lyrics {
+    background-color: #DCE6F0;
+    color: #26364A;
+}
+
+}
