@@ -1,4 +1,6 @@
 
+/* GENERAL STYLING */
+
 * {
     box-sizing: border-box;
 }
@@ -10,7 +12,7 @@ body {
     margin: 0;
 }
 
-/* HEADER */
+/* HEADER AND MOON BACKGROUND */
 
 header {
     background-image:
@@ -36,7 +38,23 @@ header h1 {
 header p {
     color: #D1DCEB;
     font-size: 16px;
-    margin-bottom: 35px;
+    margin-bottom: 30px;
+}
+
+/* THEME BUTTON */
+
+#themeButton {
+    background-color: transparent;
+    border: 1px solid #A9BBD0;
+    border-radius: 25px;
+    color: white;
+    cursor: pointer;
+    padding: 10px 20px;
+    margin-bottom: 25px;
+}
+
+#themeButton:hover {
+    background-color: #344B68;
 }
 
 /* SEARCH BAR */
@@ -74,16 +92,18 @@ form button:hover {
     background-color: #344B68;
 }
 
-/* RESULTS */
+/* RESULTS SECTION */
+
+main {
+    background-color: #101827;
+    min-height: 350px;
+    padding: 25px 20px;
+}
 
 .container {
     margin: 30px auto;
     max-width: 100%;
-    width: 500px;
-}
-
-#result {
-    min-height: 150px;
+    width: 600px;
 }
 
 #result > p {
@@ -91,6 +111,8 @@ form button:hover {
     text-align: center;
     padding: 20px;
 }
+
+/* SONG RESULTS */
 
 ul.songs {
     list-style-type: none;
@@ -105,6 +127,18 @@ ul.songs li {
     border-bottom: 1px solid #344B68;
     padding: 18px 0;
 }
+
+ul.songs li strong {
+    font-weight: normal;
+    font-size: 17px;
+}
+
+ul.songs li span {
+    color: #A9BBD0;
+    font-size: 14px;
+}
+
+/* GENERAL BUTTONS */
 
 .btn {
     background-color: #344B68;
@@ -127,6 +161,11 @@ ul.songs li {
     padding: 25px;
     line-height: 1.8;
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#result h2 {
+    font-weight: normal;
 }
 
 /* PAGINATION */
@@ -135,38 +174,6 @@ ul.songs li {
     display: flex;
     justify-content: center;
     gap: 10px;
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-    header {
-        padding: 90px 20px;
-    }
-
-    header h1 {
-        font-size: 42px;
-    }
-
-    .container {
-        width: 90%;
-    }
-
-
-/* LIGHT AND DARK MODE BUTTON */
-
-#themeButton {
-    background-color: transparent;
-    border: 1px solid #A9BBD0;
-    border-radius: 25px;
-    color: white;
-    cursor: pointer;
-    padding: 10px 20px;
-    margin-bottom: 25px;
-}
-
-#themeButton:hover {
-    background-color: #344B68;
 }
 
 /* LIGHT MODE */
@@ -200,8 +207,8 @@ body.light-mode #themeButton:hover {
     background-color: #D2DFEC;
 }
 
-body.light-mode .container {
-    color: #26364A;
+body.light-mode main {
+    background-color: #EAF0F6;
 }
 
 body.light-mode #result > p {
@@ -212,8 +219,16 @@ body.light-mode ul.songs li {
     border-bottom: 1px solid #C4D1DF;
 }
 
+body.light-mode ul.songs li span {
+    color: #526C8B;
+}
+
 body.light-mode .btn {
     background-color: #526C8B;
+}
+
+body.light-mode .btn:hover {
+    background-color: #344B68;
 }
 
 body.light-mode .lyrics {
@@ -221,4 +236,31 @@ body.light-mode .lyrics {
     color: #26364A;
 }
 
+/* MOBILE DESIGN */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 90px 20px;
+    }
+
+    header h1 {
+        font-size: 42px;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    ul.songs li {
+        gap: 8px;
+    }
+
+    ul.songs li strong {
+        font-size: 14px;
+    }
+
+    ul.songs li span {
+        font-size: 12px;
+    }
 }

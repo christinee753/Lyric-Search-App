@@ -1,5 +1,6 @@
 
-// Selectors
+// SELECTORS
+
 const form = document.getElementById('form');
 const search = document.getElementById('search');
 const result = document.getElementById('result');
@@ -29,17 +30,32 @@ themeButton.addEventListener('click', () => {
 async function searchSongs(term) {
 
     result.innerHTML = '<p>Searching for songs...</p>';
-
     more.innerHTML = '';
 
-    const res = await fetch(`${apiURL}/suggest/${encodeURIComponent(term)}`);
-    const data = await res.json();
+    try {
 
-    showDataSafe(data);
+        const res = await fetch(
+            `${apiURL}/suggest/${encodeURIComponent(term)}`
+        );
+
+        if (!res.ok) {
+            throw new Error('Search failed');
+        }
+
+        const data = await res.json();
+
+        showDataSafe(data);
+
+    } catch (error) {
+
+        result.textContent = 'Unable to search right now. Please try again.';
+
+    }
+
 }
 
 
-// SEARCH BUTTON
+// SEARCH FORM
 
 form.addEventListener('submit', (e) => {
 
@@ -50,9 +66,7 @@ form.addEventListener('submit', (e) => {
     if (!searchTerm) {
         alert('Please enter a search term.');
     } else {
-        searchSongs(searchTerm).catch(() => {
-            result.innerHTML = '<p>Something went wrong. Try again.</p>';
-        });
+        searchSongs(searchTerm);
     }
 
 });
@@ -66,44 +80,79 @@ function showDataSafe(lyrics) {
     more.innerHTML = '';
 
     if (!lyrics.data || lyrics.data.length === 0) {
-        result.innerHTML = '<p>No songs found. Try another search.</p>';
+        result.textContent = 'No songs found. Try another search.';
         return;
     }
 
-    result.innerHTML = `
-        <ul class="songs">
-            ${lyrics.data.map(song => `
-                <li>
-                    <div>
-                        <strong>${song.artist.name}</strong>
-                        <span> - ${song.title}</span>
-                    </div>
+    const ul = document.createElement('ul');
+    ul.className = 'songs';
 
-                    <button class="btn" onclick="getLyricsSafe('${song.artist.name.replace(/'/g, "\\'")}', '${song.title.replace(/'/g, "\\'")}')">
-                        Get Lyrics
-                    </button>
-                </li>
-            `).join('')}
-        </ul>
-    `;
+    lyrics.data.forEach((song) => {
+
+        const li = document.createElement('li');
+
+        const songInfo = document.createElement('div');
+
+        const strong = document.createElement('strong');
+        strong.textContent = song.artist.name;
+
+        const span = document.createElement('span');
+        span.textContent = ' - ' + song.title;
+
+        songInfo.appendChild(strong);
+        songInfo.appendChild(span);
+
+        const button = document.createElement('button');
+        button.className = 'btn';
+        button.textContent = 'Get Lyrics';
+
+        button.addEventListener('click', () => {
+            getLyricsSafe(song.artist.name, song.title);
+        });
+
+        li.appendChild(songInfo);
+        li.appendChild(button);
+
+        ul.appendChild(li);
+
+    });
+
+    result.appendChild(ul);
 
 
-    // PREVIOUS AND NEXT BUTTONS
+    // PREVIOUS BUTTON
 
     if (lyrics.prev) {
-        more.innerHTML += `
-            <button class="btn" onclick="getMoreSongs('${lyrics.prev}')">
-                Previous
-            </button>
-        `;
+
+        const prevButton = document.createElement('button');
+
+        prevButton.className = 'btn';
+        prevButton.textContent = 'Previous';
+
+        prevButton.addEventListener('click', () => {
+            getMoreSongs(lyrics.prev);
+        });
+
+        more.appendChild(prevButton);
+
     }
 
+
+    // NEXT BUTTON
+
     if (lyrics.next) {
-        more.innerHTML += `
-            <button class="btn" onclick="getMoreSongs('${lyrics.next}')">
-                Next
-            </button>
-        `;
+
+        const nextButton = document.createElement('button');
+
+        nextButton.className = 'btn';
+        nextButton.textContent = 'Next';
+
+        nextButton.addEventListener('click', () => {
+            getMoreSongs(lyrics.next);
+        });
+
+        more.appendChild(nextButton);
+
     }
 
 }
@@ -114,19 +163,23 @@ function showDataSafe(lyrics) {
 async function getMoreSongs(url) {
 
     result.innerHTML = '<p>Loading more songs...</p>';
-
     more.innerHTML = '';
 
     try {
 
         const res = await fetch(url);
+
+        if (!res.ok) {
+            throw new Error('Unable to load songs');
+        }
+
         const data = await res.json();
 
         showDataSafe(data);
 
     } catch (error) {
 
-        result.innerHTML = '<p>Unable to load songs. Try again.</p>';
+        result.textContent = 'Unable to load more songs. Please try again.';
 
     }
 
@@ -138,7 +191,6 @@ async function getMoreSongs(url) {
 async function getLyricsSafe(artist, songTitle) {
 
     result.innerHTML = '<p>Loading lyrics...</p>';
-
     more.innerHTML = '';
 
     try {
@@ -149,25 +201,33 @@ async function getLyricsSafe(artist, songTitle) {
 
         const data = await res.json();
 
-        if (data.lyrics) {
-
-            result.innerHTML = `
-                <h2>${artist} - ${songTitle}</h2>
-
-                <div class="lyrics">
-                    ${data.lyrics}
-                </div>
-            `;
-
-        } else {
-
-            result.innerHTML = '<p>Lyrics not found. Try another song.</p>';
-
+        if (!res.ok || data.error || !data.lyrics) {
+            throw new Error('Lyrics not found');
         }
+
+        // CREATE LYRICS HEADING
+
+        const heading = document.createElement('h2');
+
+        heading.textContent = artist + ' - ' + songTitle;
+
+        // CREATE LYRICS SECTION
+
+        const lyricsText = document.createElement('div');
+
+        lyricsText.className = 'lyrics';
+        lyricsText.textContent = data.lyrics;
+
+        // DISPLAY LYRICS
+
+        result.innerHTML = '';
+
+        result.appendChild(heading);
+        result.appendChild(lyricsText);
 
     } catch (error) {
 
-        result.innerHTML = '<p>Unable to find lyrics. Please try again.</p>';
+        result.textContent = 'Lyrics not found. Please try another song.';
 
     }
 
